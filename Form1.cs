@@ -52,6 +52,7 @@ namespace WinFormsCalculator
             _firstOperand = double.Parse(txtDisplay.Text);
             _operator = op;
             _operatorPressed = true;
+            lblExpression.Text = $"{txtDisplay.Text} {op}";
         }
 
         private void Calculate()
@@ -70,6 +71,7 @@ namespace WinFormsCalculator
             };
 
             txtDisplay.Text = FormatResult(result);
+            lblExpression.Text = "";
             _operator = "";
             _isNewEntry = true;
         }
@@ -95,12 +97,13 @@ namespace WinFormsCalculator
         private void btnEquals_Click(object sender, EventArgs e)
         {
             try { Calculate(); }
-            catch (DivideByZeroException) { txtDisplay.Text = "Error"; _isNewEntry = true; _operator = ""; }
+            catch (DivideByZeroException) { txtDisplay.Text = "Error"; lblExpression.Text = ""; _isNewEntry = true; _operator = ""; }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtDisplay.Text = "0";
+            lblExpression.Text = "";
             _firstOperand = 0;
             _operator = "";
             _isNewEntry = true;
